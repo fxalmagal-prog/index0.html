@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZACK STORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #0d0f14;
+            color: #ffffff;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at top right, rgba(255, 85, 0, 0.1), transparent 50%);
+        }
+
+        /* صورة الغلاف (Header) */
+        .hero {
+            position: relative;
+            height: 350px;
+            background: linear-gradient(180deg, rgba(13,15,20,0) 0%, #0d0f14 100%), 
+                        url('https://files.catbox.moe/vh28cy.jpg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 3px solid #ff5500;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            margin-top: 50px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 85, 0, 0.9), 0 0 40px rgba(255, 85, 0, 0.5);
+        }
+
+        .hero h1 span { color: #ff5500; }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* قسم الباقات */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+            color: #ff5500;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ff5500;
+            margin: 10px auto 0;
+            border-radius: 2px;
+            box-shadow: 0 0 15px #ff5500;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .offer-card {
+            background: #161a22;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #2a2e38;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, #ff5500, #ffaa00);
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff5500;
+            box-shadow: 0 15px 30px rgba(255, 85, 0, 0.2);
+        }
+
+        .offer-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .offer-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .offer-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ff5500;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 85, 0, 0.5);
+        }
+
+        .offer-price span {
+            font-size: 1rem;
+            color: #aaa;
+            font-weight: 400;
+        }
+
+        .buy-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        .buy-btn i { margin-left: 8px; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            border-top: 1px solid #2a2e38;
+            margin-top: 50px;
+            background: #0a0c10;
+        }
+        
+        footer .heart { color: #ff5500; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero { height: 250px; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 0.9rem; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- قسم الغلاف -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>شحن <span>فري فاير</span></h1>
+            <p>⚡ أسرع وأرخص شحن في مصر 🇪🇬</p>
+        </div>
+    </header>
+
+    <!-- قسم الباقات -->
+    <main class="container">
+        <h2 class="section-title">اختر الباقة المناسبة لك</h2>
+        <div class="offers-grid" id="offersGrid">
+            <!-- سيتم توليد الكروت هنا ديناميكياً بالـ JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 | متجر شحن فري فاير <span class="heart">❤</span></p>
+    </footer>
+
+    <script>
+        // 🔴 رقم الواتساب الخاص بك (بصيغة دولية بدون + أو 00) 🔴
+        const WHATSAPP_NUMBER = "201113210687"; 
+
+        // بيانات باقات فري فاير
+        const offersData = [
+            { icon: "💎", name: "100 جوهرة", price: "45", unit: "ج" },
+            { icon: "💎", name: "310 جوهرة", price: "130", unit: "ج" },
+            { icon: "💎", name: "520 جوهرة", price: "200", unit: "ج" },
+            { icon: "💎", name: "1060 جوهرة", price: "360", unit: "ج" },
+            { icon: "💎", name: "2180 جوهرة", price: "720", unit: "ج" },
+            { icon: "💎", name: "5600 جوهرة", price: "1760", unit: "ج" },
+            { icon: "👑", name: "عضوية شهرية", price: "360", unit: "ج" },
+            { icon: "📅", name: "عضوية أسبوعية", price: "85", unit: "ج" },
+            { icon: "🎁", name: "دروب 1$", price: "45", unit: "ج" },
+            { icon: "🎁", name: "دروب 2$", price: "90", unit: "ج" },
+            { icon: "🎫", name: "بوياه باس", price: "60", unit: "ج" }
+        ];
+
+        // ===== كود إنشاء الكروت تلقائياً =====
+        const offersGrid = document.getElementById('offersGrid');
+
+        offersData.forEach(offer => {
+            const card = document.createElement('div');
+            card.className = 'offer-card';
+            
+            // تجهيز رسالة الواتساب الخاصة بكل باقة
+            const message = encodeURIComponent(`مرحباً، أريد شحن باقة: ${offer.name} (السعر: ${offer.price} ج) لحساب فري فاير الخاص بي.`);
+            const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+            card.innerHTML = `
+                <div>
+                    <div class="offer-icon">${offer.icon}</div>
+                    <div class="offer-name">${offer.name}</div>
+                    <div class="offer-price">${offer.price} <span>${offer.unit}</span></div>
+                </div>
+                <a href="${whatsappLink}" target="_blank" class="buy-btn">
+                    💬 اطلب الآن
+                </a>
+            `;
+            offersGrid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
